@@ -213,7 +213,8 @@ async function runChamberSimulation() {
     tokenNotice.className = 'token-held-alert';
     tokenNoticeText.textContent = 'Aguardando decisão de operador humano em /v1/approvals.';
   } else {
-    const blocking = reasons.find((r) => !r.passed)?.detail || 'REGRA_VIOLADA';
+    const failedDetails = reasons.filter((r) => !r.passed).map((r) => r.detail);
+    const blocking = failedDetails.length ? failedDetails.join(' + ') : 'REGRA_VIOLADA';
     verdictDetail.textContent = `Bloqueado autoritativamente pela API: ${blocking}. Executor financeiro ZERO invocado.`;
     tokenNotice.className = 'token-held-alert';
     tokenNoticeText.textContent = 'Token CSPRNG retido: Pagamento real bloqueado na borda.';
