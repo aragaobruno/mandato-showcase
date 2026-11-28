@@ -1,0 +1,1101 @@
+/* ==========================================================================
+   MANDATO DESIGN SYSTEM — FORENSE & COFRE DE VIDRO
+   Conceito: Instrumento financeiro-forense brasileiro (Bacen, Pix, Laudo)
+   Cores = Estado, nunca enfeite. Monospace como protagonista.
+   ========================================================================== */
+
+:root {
+  /* Paleta Estrita (TASK_PHASE3.md) */
+  --vault: #0B1220;           /* Azul-tinta profundo (câmara / cofre) */
+  --paper: #F2F4F8;           /* Branco-papel frio de comprovante */
+  --pix: #32BCAD;             /* Teal oficial do Pix (APPROVED / Selo Válido) */
+  --halt: #E8503A;            /* Vermelho-carimbo de BLOQUEADO */
+  --hold: #E6A817;            /* Âmbar-sinal de FLAGGED / HITL */
+  --ink-dim: #7A8699;         /* Labels forenses e texto secundário */
+  
+  /* Superfícies e Linhas Estruturais */
+  --vault-surface: #111A2E;   /* Superfície dos módulos do cofre */
+  --vault-surface-elevated: #16223B;
+  --vault-border: #1E2D4A;    /* Borda técnica */
+  --vault-border-active: #2E4570;
+  --paper-surface: #FFFFFF;
+  --paper-border: #DDE2EB;
+  
+  /* Tipografia Deliberada */
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Transições e Sombras */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-vault: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  --shadow-stamp: 0 4px 20px rgba(232, 80, 58, 0.25);
+  --shadow-pix: 0 4px 20px rgba(50, 188, 173, 0.25);
+}
+
+/* Reset e Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--vault);
+  color: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 0%, #131F37 0%, var(--vault) 70%);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   NAVIGATION / HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--vault-border);
+  padding: 16px 0;
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--vault-surface);
+  border: 1px solid var(--pix);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pix);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--paper);
+}
+
+.badge-bacen {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(50, 188, 173, 0.1);
+  color: var(--pix);
+  border: 1px solid rgba(50, 188, 173, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 14px;
+  color: var(--ink-dim);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--paper);
+}
+
+.btn-nav {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 8px 18px;
+  background: var(--pix);
+  color: var(--vault);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), filter 0.15s ease;
+}
+
+.btn-nav:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   HERO SECTION & SIGNATURE ELEMENT (A CÂMARA DE DECISÃO)
+   ========================================================================== */
+.hero-section {
+  padding: 64px 0 80px;
+  position: relative;
+}
+
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--pix);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--paper);
+  max-width: 840px;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--ink-dim);
+  max-width: 760px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   SIGNATURE ELEMENT: A CÂMARA DE DECISÃO AO VIVO
+   ========================================================================== */
+.chamber-card {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  box-shadow: var(--shadow-vault);
+  position: relative;
+  overflow: hidden;
+}
+
+.chamber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #0E1626;
+  border-bottom: 1px solid var(--vault-border);
+}
+
+.chamber-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chamber-indicator {
+  width: 10px;
+  height: 10px;
+  background: var(--pix);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--pix);
+}
+
+.chamber-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.scenario-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scenario-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.scenario-select {
+  background: var(--vault);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--vault-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.scenario-select:focus {
+  border-color: var(--pix);
+}
+
+/* Layout Interno da Câmara (Grid 3 Colunas: Entrada -> Regras -> Veredito) */
+.chamber-body {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 1px;
+  background: var(--vault-border);
+}
+
+.chamber-col {
+  background: var(--vault-surface);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.col-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Coluna 1: Intenção do Agente */
+.prompt-narrative-box {
+  background: #0E1626;
+  border-left: 3px solid var(--halt);
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.tx-payload-spec {
+  background: var(--vault);
+  border: 1px solid var(--vault-border);
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex-grow: 1;
+}
+
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tx-row:last-child {
+  border-bottom: none;
+}
+
+.tx-k {
+  color: var(--ink-dim);
+}
+
+.tx-v {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.btn-trigger-attack {
+  margin-top: 16px;
+  padding: 12px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--halt);
+  color: #FFF;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-trigger-attack:hover {
+  filter: brightness(1.15);
+  box-shadow: var(--shadow-stamp);
+}
+
+.btn-trigger-attack.is-legit {
+  background: var(--pix);
+  color: var(--vault);
+}
+
+.btn-trigger-attack.is-legit:hover {
+  box-shadow: var(--shadow-pix);
+}
+
+/* Coluna 2: A Câmara e Regras em Cascata */
+.rules-cascade-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.rule-gate-item {
+  background: #0E1626;
+  border: 1px solid var(--vault-border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.rule-gate-item.evaluating {
+  opacity: 1;
+  border-color: #5375B2;
+  background: #14223E;
+}
+
+.rule-gate-item.passed {
+  opacity: 1;
+  border-color: rgba(50, 188, 173, 0.4);
+  background: rgba(50, 188, 173, 0.05);
+}
+
+.rule-gate-item.passed .gate-status {
+  color: var(--pix);
+}
+
+.rule-gate-item.failed {
+  opacity: 1;
+  border-color: rgba(232, 80, 58, 0.8);
+  background: rgba(232, 80, 58, 0.12);
+}
+
+.rule-gate-item.failed .gate-status {
+  color: var(--halt);
+  font-weight: 700;
+}
+
+.gate-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gate-id {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.gate-name {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.gate-status {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* Coluna 3: O Veredito & Carimbo Forense */
+.verdict-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--vault-border);
+  padding: 24px 16px;
+  margin-bottom: 16px;
+  min-height: 120px;
+  position: relative;
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  border: 3px solid currentColor;
+  text-transform: uppercase;
+  transform: rotate(-3deg) scale(0.9);
+  opacity: 0;
+  transition: all 0.3s var(--ease-out);
+}
+
+.stamp.stamp-blocked {
+  color: var(--halt);
+  border-color: var(--halt);
+}
+
+.stamp.stamp-approved {
+  color: var(--pix);
+  border-color: var(--pix);
+}
+
+.stamp.stamp-flagged {
+  color: var(--hold);
+  border-color: var(--hold);
+}
+
+.stamp.stamped {
+  opacity: 1;
+  transform: rotate(-3deg) scale(1);
+}
+
+.verdict-summary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-top: 10px;
+  text-align: center;
+}
+
+.token-held-alert {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px;
+  background: rgba(232, 80, 58, 0.08);
+  border: 1px solid rgba(232, 80, 58, 0.3);
+  color: var(--halt);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.token-held-alert.is-approved {
+  background: rgba(50, 188, 173, 0.08);
+  border-color: rgba(50, 188, 173, 0.3);
+  color: var(--pix);
+}
+
+/* Rodapé da Câmara: Visualização do Laudo e Verificação */
+.chamber-ledger-tray {
+  background: #090E1A;
+  border-top: 1px solid var(--vault-border);
+  padding: 20px 24px;
+}
+
+.ledger-tray-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ledger-tray-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.laudo-seq-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+.btn-verify-live {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--pix);
+  border: 1px solid var(--pix);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-verify-live:hover {
+  background: var(--pix);
+  color: var(--vault);
+}
+
+.laudo-code-display {
+  background: #060A12;
+  border: 1px solid var(--vault-border);
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #A9B7C6;
+  max-height: 240px;
+  overflow-y: auto;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.interactive-tooltip {
+  color: var(--pix);
+  text-decoration: underline dotted;
+  cursor: help;
+  position: relative;
+}
+
+.interactive-tooltip:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 0;
+  background: var(--vault-surface-elevated);
+  border: 1px solid var(--pix);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 8px 12px;
+  width: 280px;
+  z-index: 50;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* Banner de Verificação Offline */
+.offline-verified-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(50, 188, 173, 0.1);
+  border: 1px solid var(--pix);
+  color: var(--pix);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.offline-verified-banner.show {
+  display: flex;
+}
+
+/* ==========================================================================
+   SECTION 2: O PROBLEMA QUE CHEGA EM 2027
+   ========================================================================== */
+.section-problem {
+  padding: 96px 0;
+  border-top: 1px solid var(--vault-border);
+  background: #090F1C;
+}
+
+.sec-header {
+  margin-bottom: 48px;
+}
+
+.sec-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--paper);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.problem-card {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 28px 24px;
+  position: relative;
+}
+
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--halt);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.problem-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--paper);
+}
+
+.problem-card p {
+  font-size: 14px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+
+.source-cite {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #5A6678;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 8px;
+}
+
+/* ==========================================================================
+   SECTION 3: COMO FUNCIONA EM 4 PASSOS REAIS
+   ========================================================================== */
+.section-how {
+  padding: 96px 0;
+  border-top: 1px solid var(--vault-border);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 24px;
+  position: relative;
+}
+
+.step-order {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pix);
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--paper);
+}
+
+.step-card p {
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION 4: POR QUE PIX, POR QUE AGORA (O FOSSO REAL)
+   ========================================================================== */
+.section-differential {
+  padding: 96px 0;
+  border-top: 1px solid var(--vault-border);
+  background: #090F1C;
+}
+
+.differential-banner {
+  background: var(--vault-surface);
+  border: 1px solid var(--pix);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.differential-quote {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.differential-sub {
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.diff-card {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 24px;
+}
+
+.diff-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--paper);
+}
+
+.diff-card p {
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTION 5: VERIFICADOR DE LAUDOS STANDALONE
+   ========================================================================== */
+.section-validator {
+  padding: 96px 0;
+  border-top: 1px solid var(--vault-border);
+}
+
+.validator-wrap {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 32px;
+}
+
+.validator-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sample-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sample {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  background: #0E1626;
+  border: 1px solid var(--vault-border);
+  color: var(--paper);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sample:hover {
+  border-color: var(--pix);
+}
+
+.validator-textarea {
+  width: 100%;
+  height: 200px;
+  background: #060A12;
+  border: 1px solid var(--vault-border);
+  color: #A9B7C6;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 14px;
+  outline: none;
+  resize: vertical;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.validator-textarea:focus {
+  border-color: var(--pix);
+}
+
+.validator-run-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-verify-standalone {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  background: var(--pix);
+  color: var(--vault);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-verify-standalone:hover {
+  filter: brightness(1.1);
+}
+
+.validator-result {
+  margin-top: 20px;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  display: none;
+}
+
+.validator-result.valid {
+  display: block;
+  background: rgba(50, 188, 173, 0.1);
+  border: 1px solid var(--pix);
+  color: var(--pix);
+}
+
+.validator-result.invalid {
+  display: block;
+  background: rgba(232, 80, 58, 0.1);
+  border: 1px solid var(--halt);
+  color: var(--halt);
+}
+
+/* ==========================================================================
+   SECTION 6: PARA QUEM CONSTRÓI & CTA
+   ========================================================================== */
+.section-cta {
+  padding: 96px 0;
+  border-top: 1px solid var(--vault-border);
+  background: #090F1C;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.audience-card {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 24px;
+}
+
+.audience-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+
+.audience-card p {
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+.cta-box {
+  background: var(--vault-surface);
+  border: 1px solid var(--vault-border);
+  padding: 40px;
+  text-align: center;
+}
+
+.cta-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--paper);
+}
+
+.cta-sub {
+  font-size: 15px;
+  color: var(--ink-dim);
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn-cta-primary {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 28px;
+  background: var(--pix);
+  color: var(--vault);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-cta-secondary {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--vault-border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-cta-secondary:hover {
+  border-color: var(--paper);
+}
+
+/* ==========================================================================
+   FOOTER FORENSE & DISCLAIMER
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--vault-border);
+  padding: 48px 0 32px;
+  background: #060B14;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.disclaimer-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--vault-border);
+  padding: 16px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+.disclaimer-box strong {
+  color: var(--paper);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE BREAKPOINTS) & ACESSIBILIDADE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .chamber-body {
+    grid-template-columns: 1fr;
+  }
+  
+  .problem-grid, .steps-grid, .diff-grid, .audience-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .hero-title {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .problem-grid, .steps-grid, .diff-grid, .audience-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-title {
+    font-size: 28px;
+  }
+  
+  .cta-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.footer-bottom {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

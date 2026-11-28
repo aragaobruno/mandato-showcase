@@ -1,0 +1,15 @@
+{
+  "name": "mandato-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "pnpm --filter @mandato/core run build && pnpm --filter @mandato/showcase run build",
+    "test": "pnpm -r --filter \"./packages/*\" run test",
+    "dev": "pnpm --filter @mandato/core run build && pnpm --filter @mandato/showcase run dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
