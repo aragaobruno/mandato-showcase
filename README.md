@@ -65,6 +65,9 @@ All rules always run (no short-circuit), so the laudo explains every decision in
 | Human approval threshold | Amounts above the threshold go to a human queue (`FLAGGED`) |
 | New-payee friction | First payment to a new recipient above a set value goes to a human |
 | Time window | Activity outside approved hours goes to a human |
+| Clock skew | A request whose claimed time is more than 60 s away from the server clock |
+
+Every time-based rule (validity, budget, velocity, time window) runs on the **server clock**. The agent's `requestedAt` is recorded only as a claim, so an agent cannot move a payment into an emptier budget window by changing the date.
 
 ### The laudo
 
@@ -100,6 +103,8 @@ Canonical JSON follows RFC 8785, so the hash does not depend on key order or num
 The **Verificador de Laudo** section of the demo re-checks a laudo chain entirely in your browser with Web Crypto: it recomputes every SHA-256 link and validates every Ed25519 signature against the published public key. Load the valid sample, then the one with a single byte changed, and watch it point to the exact broken record.
 
 ## Demo scenarios
+
+Each run opens its own sandbox mandate on the API (`POST /v1/demo/session`) and sends requests with the current time and a fresh idempotency key, so one visitor's runs can never change what another visitor sees.
 
 | Scenario | Expected verdict |
 |---|---|
