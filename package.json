@@ -12,6 +12,12 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "minimatch@9>brace-expansion": "^2.1.6",
+      "source-map-js": "^1.2.2",
+      "vite": "^6.4.4",
+      "cross-spawn": "^7.1.0"
+    }
   }
 }

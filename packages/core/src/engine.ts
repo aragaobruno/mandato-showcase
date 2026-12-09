@@ -62,9 +62,32 @@ export function evaluateMandate(
     };
   }
 
-  const validReq = reqValidation.data as EvaluationRequest;
+  const claimedReq = reqValidation.data as EvaluationRequest;
   const validMandate = mandateValidation.data as Mandate;
   const reasons: RuleOutcome[] = [];
+
+  // 1b. Authoritative clock. When the host supplies `now`, every time-based rule runs on it and the
+  // client's `requestedAt` is only a claim. Without `now` (offline/pure mode) `requestedAt` is used.
+  const hasAuthoritativeClock = typeof context.now === 'string' && !isNaN(new Date(context.now).getTime());
+  const evaluationTime = hasAuthoritativeClock ? (context.now as string) : claimedReq.requestedAt;
+  const validReq: EvaluationRequest = { ...claimedReq, requestedAt: evaluationTime };
+
+  if (hasAuthoritativeClock && context.maxClockSkewMs !== undefined) {
+    const skewMs = Math.abs(new Date(claimedReq.requestedAt).getTime() - new Date(evaluationTime).getTime());
+    const withinSkew = skewMs <= context.maxClockSkewMs;
+    reasons.push({
+      ruleId: 'request_clock_skew',
+      passed: withinSkew,
+      verdictContribution: withinSkew ? 'APPROVED' : 'BLOCKED',
+      observed: {
+        claimedRequestedAt: claimedReq.requestedAt,
+        serverTime: evaluationTime,
+        skewMs,
+        maxClockSkewMs: context.maxClockSkewMs
+      },
+      detail: withinSkew ? 'CLOCK_WITHIN_TOLERANCE' : 'CLOCK_SKEW_EXCEEDED'
+    });
+  }
 
   // 2. Mandate Status check
   const isStatusActive = validMandate.status === 'ACTIVE';
@@ -88,7 +111,9 @@ export function evaluateMandate(
     passed: isWithinPeriod,
     verdictContribution: isWithinPeriod ? 'APPROVED' : 'BLOCKED',
     observed: {
-      requestedAt: validReq.requestedAt,
+      requestedAt: claimedReq.requestedAt,
+      evaluatedAt: validReq.requestedAt,
+      clockSource: hasAuthoritativeClock ? 'server' : 'request',
       createdAt: validMandate.createdAt,
       expiresAt: validMandate.expiresAt,
       revokedAt: validMandate.revokedAt

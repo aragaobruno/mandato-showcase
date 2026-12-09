@@ -121,14 +121,46 @@ async function runChamberSimulation() {
     // 60-second realistic timeout to honestly handle server cold-start without hanging indefinitely
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 60000);
+    const authHeaders = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${DEMO_TOKEN}` };
+
+    // 1. Each run gets its own sandbox mandate, so no other visitor can affect (or poison) this result.
+    const sessionRes = await fetch(`${API_BASE_URL}/v1/demo/session`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${DEMO_TOKEN}` },
+      signal: controller.signal
+    });
+    if (!sessionRes.ok) {
+      const errBody = await sessionRes.json().catch(() => ({}));
+      throw new Error(errBody.error || `Erro HTTP ${sessionRes.status} ao abrir sessão de demonstração`);
+    }
+    const { mandateId } = await sessionRes.json();
+
+    // 2. Real clock and a fresh idempotency key on every request: the server decides the time.
+    const buildRequest = (overrides: Partial<AttackScenario['request']> = {}) => ({
+      ...currentScenario.request,
+      ...overrides,
+      mandateId,
+      idempotencyKey: crypto.randomUUID(),
+      requestedAt: new Date().toISOString()
+    });
+
+    // 3. The burst scenario is literally a burst: 3 legitimate calls, then the 4th inside the 5s window.
+    if (currentScenario.blockingRule === 'velocity') {
+      for (let i = 0; i < 3; i++) {
+        laudoDisplay.textContent = `// Rajada de retry: chamada ${i + 1} de 4 para ${API_BASE_URL}/v1/evaluate...`;
+        await fetch(`${API_BASE_URL}/v1/evaluate`, {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify(buildRequest()),
+          signal: controller.signal
+        });
+      }
+    }
 
     const apiRes = await fetch(`${API_BASE_URL}/v1/evaluate`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${DEMO_TOKEN}`
-      },
-      body: JSON.stringify(currentScenario.request),
+      headers: authHeaders,
+      body: JSON.stringify(buildRequest()),
       signal: controller.signal
     });
     clearTimeout(timeoutId);

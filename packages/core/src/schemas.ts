@@ -95,5 +95,7 @@ export const EvaluationContextSchema = z.object({
   history: z.array(HistoricalPaymentSchema).optional(),
   laudoId: z.string().optional(),
   authorizationToken: z.string().optional(),
-  newPayeeThresholdCentavos: IntegerCentavosSchema.optional()
+  newPayeeThresholdCentavos: IntegerCentavosSchema.optional(),
+  now: UtcTimestampSchema.optional(),
+  maxClockSkewMs: z.number().int().nonnegative().optional()
 }).strict();

@@ -100,4 +100,16 @@ export interface EvaluationContext {
   laudoId?: string;
   authorizationToken?: string;
   newPayeeThresholdCentavos?: number;
+  /**
+   * Authoritative evaluation time (ISO-8601 UTC), supplied by the trusted host (server clock).
+   * When present, every time-based rule (validity, budget, velocity, time window) uses it and
+   * the client-supplied `requestedAt` is treated as a claim only. When absent, the engine falls
+   * back to `requestedAt` (pure/offline mode, used by deterministic tests and the showcase).
+   */
+  now?: string;
+  /**
+   * Maximum tolerated difference, in milliseconds, between the claimed `requestedAt` and `now`.
+   * Only applied when `now` is present. Exceeding it BLOCKS the request (rule `request_clock_skew`).
+   */
+  maxClockSkewMs?: number;
 }
